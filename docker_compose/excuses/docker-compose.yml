@@ -1,0 +1,21 @@
+# Start with:  docker compose up -d --build
+# Stop with:   docker compose down
+services:
+  excuses:
+    build: .
+    image: excuses:1.0
+    container_name: excuses
+    ports:
+      - "8000:8000"        # host:container
+    environment:
+      - REDIS_HOST=redis   # the service name below is also its hostname
+    depends_on:
+      redis:
+        condition: service_healthy   # wait until the database answers
+    restart: unless-stopped
+
+  redis:
+    image: redis:alpine    # ready-made database image from Docker Hub
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]   # healthy = answers "PONG"
+      interval: 5s

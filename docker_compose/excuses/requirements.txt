@@ -1,0 +1,3 @@
+# Pin exact versions so every image build gives the same app
+shiny==1.5.1
+redis==8.1.0
